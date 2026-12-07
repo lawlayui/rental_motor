@@ -1,0 +1,56 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Motor {
+  AVAILABLE
+  NOT_AVAILABLE
+}
+
+enum Rental {
+  ACTIVE
+  RETURNED
+}
+
+model Motors {
+  id String @id
+  plate_number String @unique
+  model String
+  status Motor @default(AVAILABLE)
+
+  rentals Rentals[]
+}
+
+model Renters {
+  id String @id
+  name String 
+  email String @unique 
+  nik String @unique 
+  kk_number String @unique 
+  sim_number String @unique 
+  is_verified Boolean @default(false)
+
+  rentals Rentals[]
+}
+
+model Rentals {
+  id String @id 
+  motor_id String
+  renter_id String
+  start_at DateTime 
+  due_at DateTime
+  returned_at DateTime?
+  status Rental
+
+  motor Motors @relation(fields: [motor_id], references: [id])
+  renter Renters @relation(fields: [renter_id], references: [id])
+}
