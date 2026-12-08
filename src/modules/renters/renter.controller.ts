@@ -6,12 +6,6 @@ import { getParameterId } from "../../shared/getParameterId.helper.js";
 export const getRenterByIdHandler = async (req: Request, res: Response, next: NextFunction) => {
     const renterId = await getParameterId(req, res, next);
 
-    if (!renterId) {
-        return res.status(400).json({
-            message: "Invalid parameter id"
-        });
-    }
-
     const result = await getRenterById(renterId);
 
     res.status(200).json({
