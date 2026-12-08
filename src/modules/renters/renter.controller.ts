@@ -1,9 +1,10 @@
 import type { NextFunction, Request, Response } from "express";
 import { createRenter, getAllRenter, getRenterById } from "./renter.service.js";
 import { CreateRenterSchema } from "./renter.schema.js";
+import { getParameterId } from "../../shared/getParameterId.helper.js";
 
 export const getRenterByIdHandler = async (req: Request, res: Response, next: NextFunction) => {
-    const renterId = (Array.isArray(req.params.id) ? req.params.id[0] : req.params.id) ?? "";
+    const renterId = await getParameterId(req, res, next);
 
     if (!renterId) {
         return res.status(400).json({

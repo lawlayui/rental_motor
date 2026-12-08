@@ -1,9 +1,10 @@
 import type { NextFunction, Request, Response } from "express";
 import { createRental, getAllRental, getRentalById, updateRental } from "./rental.service.js";
 import { CreateRentalSchema } from "./rental.schema.js";
+import { getParameterId } from "../../shared/getParameterId.helper.js";
 
 export const getRentalByIdHandler = async (req: Request, res: Response, next: NextFunction) => {
-    const rentalId = (Array.isArray(req.params.id) ? req.params.id[0] : req.params.id) ?? "";
+    const rentalId = await getParameterId(req, res, next);
 
     if (!rentalId) {
         res.status(400).json({
@@ -35,7 +36,7 @@ export const createRentalHandler = async (req: Request, res: Response, next: Nex
 }
 
 export const updateRentalHandler = async (req: Request, res: Response, next: NextFunction) => {
-    const rentalId = (Array.isArray(req.params.id) ? req.params.id[0] : req.params.id) ?? "";
+    const rentalId = await getParameterId(req, res, next);
 
     if (!rentalId) {
         res.status(400).json({

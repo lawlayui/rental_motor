@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import { CreateMotorSchema } from "./motor.schema.js";
 import { createMotor, getAllMotor, getMotorById } from "./motor.service.js";
+import { getParameterId } from "../../shared/getParameterId.helper.js";
 
 export const createMotorHandler = async (req: Request, res: Response, next: NextFunction) => {
     const body = req.body;
@@ -14,14 +15,7 @@ export const createMotorHandler = async (req: Request, res: Response, next: Next
 }
 
 export const getMotorByIdHandler = async (req: Request, res: Response, next: NextFunction) => {
-    const motorId = (Array.isArray(req.params.id)) ? req.params.id[0] : req.params.id ?? "";
-
-    if (!motorId) {
-        return res.status(400).json({
-            message: "Invalid id parameter."
-        });
-    }
-
+    const motorId = await getParameterId(req, res, next);
     const result = await getMotorById(motorId);
 
     res.status(200).json({
